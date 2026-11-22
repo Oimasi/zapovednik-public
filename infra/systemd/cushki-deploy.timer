@@ -1,0 +1,11 @@
+[Unit]
+Description=CUshki: poll all deployment branches every approximately 20 seconds
+
+[Timer]
+OnBootSec=30
+OnUnitInactiveSec=20
+AccuracySec=1
+Unit=cushki-deploy.service
+
+[Install]
+WantedBy=timers.target

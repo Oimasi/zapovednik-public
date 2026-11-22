@@ -1,0 +1,515 @@
+{
+ "note": "Демоданные: имена особей вымышлены, принадлежность фото особям условна. Фото — Wikimedia Commons, авторы и лицензии указаны в source. Проценты, ракурсы ответов и контуры лошадей на примерах — демонстрационные, не результат модели.",
+ "individuals": [
+  {
+   "id": "kovyl",
+   "code": "07",
+   "name": "Ковыль",
+   "sex": "кобыла",
+   "born": 2016,
+   "references": [
+    {
+     "id": "kovyl-1",
+     "image": "demo/photos/kovyl-1.jpg",
+     "thumb": "demo/thumbs/kovyl-1.jpg",
+     "source": {
+      "file": "Mongolian Wild Horse 001.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mongolian_Wild_Horse_001.jpg",
+      "author": "Ltshears",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+     },
+     "view": "бок",
+     "side": "right"
+    },
+    {
+     "id": "kovyl-2",
+     "image": "demo/photos/kovyl-2.jpg",
+     "thumb": "demo/thumbs/kovyl-2.jpg",
+     "source": {
+      "file": "Przewalski's Horse (02710137).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Przewalski%27s_Horse_(02710137).jpg",
+      "author": "IAEA Imagebank",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+     },
+     "view": "анфас",
+     "side": "unknown"
+    },
+    {
+     "id": "kovyl-3",
+     "image": "demo/photos/kovyl-3.jpg",
+     "thumb": "demo/thumbs/kovyl-3.jpg",
+     "source": {
+      "file": "20150429 Schoeningen PrzewalskiPferd DSC05760 PtrQs.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:20150429_Schoeningen_PrzewalskiPferd_DSC05760_PtrQs.jpg",
+      "author": "PtrQs",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+     },
+     "view": "голова",
+     "side": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "sarma",
+   "code": "03",
+   "name": "Сарма",
+   "sex": "кобыла",
+   "born": 2014,
+   "references": [
+    {
+     "id": "sarma-1",
+     "image": "demo/photos/sarma-1.jpg",
+     "thumb": "demo/thumbs/sarma-1.jpg",
+     "source": {
+      "file": "Equus ferus przewalskii 3.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Equus_ferus_przewalskii_3.jpg",
+      "author": "Rigelus",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+     },
+     "view": "бок",
+     "side": "left"
+    },
+    {
+     "id": "sarma-2",
+     "image": "demo/photos/sarma-2.jpg",
+     "thumb": "demo/thumbs/sarma-2.jpg",
+     "source": {
+      "file": "Equus ferus przewalskii 4.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Equus_ferus_przewalskii_4.jpg",
+      "author": "Rigelus",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+     },
+     "view": "пасётся",
+     "side": "left"
+    },
+    {
+     "id": "sarma-3",
+     "image": "demo/photos/sarma-3.jpg",
+     "thumb": "demo/thumbs/sarma-3.jpg",
+     "source": {
+      "file": "Equuus ferus przewalskii.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Equuus_ferus_przewalskii.jpg",
+      "author": "The original uploader was Brian.gratwicke at  Wikipedia.",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+     },
+     "view": "голова",
+     "side": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "buran",
+   "code": "11",
+   "name": "Буран",
+   "sex": "жеребец",
+   "born": 2012,
+   "references": [
+    {
+     "id": "buran-1",
+     "image": "demo/photos/buran-1.jpg",
+     "thumb": "demo/thumbs/buran-1.jpg",
+     "source": {
+      "file": "Przewalski-Pferd Equus ferus przewalskii Tiergarten-Nuernberg-4.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Przewalski-Pferd_Equus_ferus_przewalskii_Tiergarten-Nuernberg-4.jpg",
+      "author": "Rufus46",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+     },
+     "view": "бок",
+     "side": "right"
+    },
+    {
+     "id": "buran-2",
+     "image": "demo/photos/buran-2.jpg",
+     "thumb": "demo/thumbs/buran-2.jpg",
+     "source": {
+      "file": "Przewalski-Pferd Equus ferus przewalskii Tiergarten-Nuernberg-10.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Przewalski-Pferd_Equus_ferus_przewalskii_Tiergarten-Nuernberg-10.jpg",
+      "author": "Rufus46",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+     },
+     "view": "анфас",
+     "side": "unknown"
+    },
+    {
+     "id": "buran-3",
+     "image": "demo/photos/buran-3.jpg",
+     "thumb": "demo/thumbs/buran-3.jpg",
+     "source": {
+      "file": "Przewalski-Pferd (Equus ferus przewalskii) Zoo Salzburg 2014 c.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Przewalski-Pferd_(Equus_ferus_przewalskii)_Zoo_Salzburg_2014_c.jpg",
+      "author": "Manfred Werner - Tsui",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+     },
+     "view": "в рост",
+     "side": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "tayga",
+   "code": "05",
+   "name": "Тайга",
+   "sex": "кобыла",
+   "born": 2018,
+   "references": [
+    {
+     "id": "tayga-1",
+     "image": "demo/photos/tayga-1.jpg",
+     "thumb": "demo/thumbs/tayga-1.jpg",
+     "source": {
+      "file": "Equus ferus przewalskii.005 - Woburn Safari Park.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Equus_ferus_przewalskii.005_-_Woburn_Safari_Park.jpg",
+      "author": "Fernando Losada Rodríguez",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+     },
+     "view": "бок",
+     "side": "right"
+    },
+    {
+     "id": "tayga-2",
+     "image": "demo/photos/tayga-2.jpg",
+     "thumb": "demo/thumbs/tayga-2.jpg",
+     "source": {
+      "file": "Equus ferus przewalskii.002 - Woburn Safari Park.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Equus_ferus_przewalskii.002_-_Woburn_Safari_Park.JPG",
+      "author": "Fernando Losada Rodríguez",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+     },
+     "view": "сзади",
+     "side": "unknown"
+    },
+    {
+     "id": "tayga-3",
+     "image": "demo/photos/tayga-3.jpg",
+     "thumb": "demo/thumbs/tayga-3.jpg",
+     "source": {
+      "file": "Equus ferus przewalskii.004 - Woburn Safari Park.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Equus_ferus_przewalskii.004_-_Woburn_Safari_Park.jpg",
+      "author": "Fernando Losada Rodríguez",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+     },
+     "view": "пасётся",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "vetla",
+   "code": "09",
+   "name": "Ветла",
+   "sex": "кобыла",
+   "born": 2015,
+   "references": [
+    {
+     "id": "vetla-1",
+     "image": "demo/photos/vetla-1.jpg",
+     "thumb": "demo/thumbs/vetla-1.jpg",
+     "source": {
+      "file": "Przewalski-Pferd Equus ferus przewalskii Tiergarten-Nuernberg-7.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Przewalski-Pferd_Equus_ferus_przewalskii_Tiergarten-Nuernberg-7.jpg",
+      "author": "Rufus46",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+     },
+     "view": "бок",
+     "side": "right"
+    },
+    {
+     "id": "vetla-2",
+     "image": "demo/photos/vetla-2.jpg",
+     "thumb": "demo/thumbs/vetla-2.jpg",
+     "source": {
+      "file": "Przewalski-Pferd Equus ferus przewalskii Tiergarten-Nuernberg-11.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Przewalski-Pferd_Equus_ferus_przewalskii_Tiergarten-Nuernberg-11.jpg",
+      "author": "Rufus46",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+     },
+     "view": "анфас",
+     "side": "unknown"
+    },
+    {
+     "id": "vetla-3",
+     "image": "demo/photos/vetla-3.jpg",
+     "thumb": "demo/thumbs/vetla-3.jpg",
+     "source": {
+      "file": "Przewalski-Pferd (Equus ferus przewalskii) Zoo Salzburg 2014 b.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Przewalski-Pferd_(Equus_ferus_przewalskii)_Zoo_Salzburg_2014_b.jpg",
+      "author": "Manfred Werner - Tsui",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+     },
+     "view": "в движении",
+     "side": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "argun",
+   "code": "14",
+   "name": "Аргун",
+   "sex": "жеребец",
+   "born": 2017,
+   "references": [
+    {
+     "id": "argun-1",
+     "image": "demo/photos/argun-1.jpg",
+     "thumb": "demo/thumbs/argun-1.jpg",
+     "source": {
+      "file": "Mongolian Wild Horse (8367798393).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mongolian_Wild_Horse_(8367798393).jpg",
+      "author": "A. Omer Karamollaoglu from Ankara, Turkey",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+     },
+     "view": "бок",
+     "side": "left"
+    },
+    {
+     "id": "argun-2",
+     "image": "demo/photos/argun-2.jpg",
+     "thumb": "demo/thumbs/argun-2.jpg",
+     "source": {
+      "file": "Equus przewalskii Parc du Thot 02 2006-07-18.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Equus_przewalskii_Parc_du_Thot_02_2006-07-18.jpg",
+      "author": "Jairo S. Feris Delgado (ia:User:Jasef)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+     },
+     "view": "пасётся",
+     "side": "left"
+    },
+    {
+     "id": "argun-3",
+     "image": "demo/photos/argun-3.jpg",
+     "thumb": "demo/thumbs/argun-3.jpg",
+     "source": {
+      "file": "Przewalski-Pferd (Equus ferus przewalskii) Zoo Salzburg 2014 a.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Przewalski-Pferd_(Equus_ferus_przewalskii)_Zoo_Salzburg_2014_a.jpg",
+      "author": "Manfred Werner - Tsui",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+     },
+     "view": "голова",
+     "side": "unknown"
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "ex-hill",
+   "image": "demo/photos/ex-hill.jpg",
+   "thumb": "demo/thumbs/ex-hill.jpg",
+   "source": {
+    "file": "Group of Takhi at Hustai.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Group_of_Takhi_at_Hustai.jpg",
+    "author": "Chinneeb",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+   },
+   "title": "Четыре лошади на холме",
+   "detections": [
+    {
+     "x": 0,
+     "y": 0.18,
+     "w": 0.25,
+     "h": 0.64
+    },
+    {
+     "x": 0.415,
+     "y": 0.15,
+     "w": 0.2,
+     "h": 0.64
+    },
+    {
+     "x": 0.585,
+     "y": 0.165,
+     "w": 0.3,
+     "h": 0.61
+    },
+    {
+     "x": 0.645,
+     "y": 0.24,
+     "w": 0.355,
+     "h": 0.5
+    }
+   ],
+   "target": 1,
+   "answer": {
+    "side": "unknown",
+    "candidates": [
+     {
+      "individualId": "kovyl",
+      "confidence": 0.87
+     },
+     {
+      "individualId": "buran",
+      "confidence": 0.08
+     },
+     {
+      "individualId": "sarma",
+      "confidence": 0.03
+     }
+    ],
+    "isNewSuspected": false
+   }
+  },
+  {
+   "id": "ex-meadow",
+   "image": "demo/photos/ex-meadow.jpg",
+   "thumb": "demo/thumbs/ex-meadow.jpg",
+   "source": {
+    "file": "Equus ferus przewalskii.001 - Woburn Safari Park.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Equus_ferus_przewalskii.001_-_Woburn_Safari_Park.JPG",
+    "author": "Fernando Losada Rodríguez",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   "title": "Одна лошадь на лугу",
+   "detections": [
+    {
+     "x": 0.24,
+     "y": 0.28,
+     "w": 0.5,
+     "h": 0.48
+    }
+   ],
+   "target": 0,
+   "answer": {
+    "side": "right",
+    "candidates": [
+     {
+      "individualId": "tayga",
+      "confidence": 0.91
+     },
+     {
+      "individualId": "argun",
+      "confidence": 0.05
+     },
+     {
+      "individualId": "vetla",
+      "confidence": 0.02
+     }
+    ],
+    "isNewSuspected": false
+   }
+  },
+  {
+   "id": "ex-steppe",
+   "image": "demo/photos/ex-steppe.jpg",
+   "thumb": "demo/thumbs/ex-steppe.jpg",
+   "source": {
+    "file": "Observation des chevaux de Przewalski (Equus ferus przewalskii).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Observation_des_chevaux_de_Przewalski_(Equus_ferus_przewalskii).jpg",
+    "author": "JustineLevray",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   "title": "Табун в степи",
+   "detections": [
+    {
+     "x": 0.03,
+     "y": 0.187,
+     "w": 0.17,
+     "h": 0.42
+    },
+    {
+     "x": 0.19,
+     "y": 0.213,
+     "w": 0.205,
+     "h": 0.407
+    },
+    {
+     "x": 0.53,
+     "y": 0.296,
+     "w": 0.17,
+     "h": 0.397
+    },
+    {
+     "x": 0.7,
+     "y": 0.333,
+     "w": 0.3,
+     "h": 0.433
+    }
+   ],
+   "target": 3,
+   "answer": {
+    "side": "left",
+    "candidates": [
+     {
+      "individualId": "vetla",
+      "confidence": 0.74
+     },
+     {
+      "individualId": "kovyl",
+      "confidence": 0.15
+     },
+     {
+      "individualId": "tayga",
+      "confidence": 0.06
+     }
+    ],
+    "isNewSuspected": false
+   }
+  },
+  {
+   "id": "ex-pair",
+   "image": "demo/photos/ex-pair.jpg",
+   "thumb": "demo/thumbs/ex-pair.jpg",
+   "source": {
+    "file": "Przewalski-Pferd Equus ferus przewalskii Tiergarten-Nuernberg-8.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Przewalski-Pferd_Equus_ferus_przewalskii_Tiergarten-Nuernberg-8.jpg",
+    "author": "Rufus46",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   "title": "Пара в вольере",
+   "detections": [
+    {
+     "x": 0.145,
+     "y": 0.233,
+     "w": 0.415,
+     "h": 0.698
+    },
+    {
+     "x": 0.545,
+     "y": 0.052,
+     "w": 0.355,
+     "h": 0.582
+    }
+   ],
+   "target": 0,
+   "answer": {
+    "side": "unknown",
+    "candidates": [
+     {
+      "individualId": "buran",
+      "confidence": 0.41
+     },
+     {
+      "individualId": "vetla",
+      "confidence": 0.32
+     },
+     {
+      "individualId": "argun",
+      "confidence": 0.14
+     }
+    ],
+    "isNewSuspected": true
+   }
+  }
+ ]
+}

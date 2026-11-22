@@ -1,0 +1,301 @@
+{
+  "id": null,
+  "uid": "cushki-overview",
+  "title": "Особь · команда CUshki",
+  "description": "Работа демо-backend: фото, сохранённые решения, скорость и ошибки сайта и бота. Ресурсы хоста отдельно от будущих GPU, обучения и validation. Демо не является моделью; решения пользователей не измеряют accuracy.",
+  "tags": ["CUshki", "hackathon"],
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "timezone": "browser",
+  "graphTooltip": 1,
+  "refresh": "15s",
+  "time": {"from": "now-15m", "to": "now"},
+  "timepicker": {"refresh_intervals": ["15s", "30s", "1m", "5m"]},
+  "annotations": {"list": []},
+  "links": [],
+  "templating": {
+    "list": [{
+      "name": "node", "label": "Хост · только ресурсы", "type": "query",
+      "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+      "definition": "label_values(up{job=\"cushki-node\"}, node)",
+      "query": {"query": "label_values(up{job=\"cushki-node\"}, node)", "refId": "NodeVariable"},
+      "refresh": 1, "sort": 1, "multi": true, "includeAll": true, "allValue": ".*",
+      "current": {"selected": true, "text": "All", "value": "$__all"}, "options": []
+    }]
+  },
+  "panels": [
+    {
+      "id": 1, "type": "text", "title": "",
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 3}, "transparent": true,
+      "options": {"mode": "markdown", "content": "### Особь · команда CUshki\n**Демо без ML · фото → ответ → решение → сохранение.** Реальные запросы сайта и бота, не качество распознавания. ≈ — оценка за период; скорость — за 5 минут. Нет данных ≠ ноль. P95: при ≥20 запросах/5 мин на канал; иначе данных мало."}
+    },
+    {
+      "id": 2, "type": "stat", "title": "Связь с backend",
+      "description": "Последний scrape /metrics: 1 — доступен, 0 — недоступен. Это не проверка каждого API и не готовность ML. Отсутствующая серия или источник — нет данных, не успех.",
+      "gridPos": {"x": 0, "y": 3, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+      "targets": [{"refId": "A", "expr": "min(up{job=\"cushki-backend\"})", "instant": true, "range": false, "legendFormat": "Backend", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+      "fieldConfig": {"defaults": {"noValue": "Нет данных", "mappings": [{"type": "value", "options": {"0": {"text": "Недоступен", "color": "red"}, "1": {"text": "Доступен", "color": "green"}}}, {"type": "special", "options": {"match": "null", "result": {"text": "Нет данных", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных", "color": "gray"}}}], "color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]}}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value", "justifyMode": "center", "orientation": "auto"}
+    },
+    {
+      "id": 3, "type": "stat", "title": "Фото с ответом · ≈ за период",
+      "description": "Успешные операции identify; не число уникальных фото и не правильные распознавания. increase учитывает наблюдаемые сбросы счётчика, экстраполирует границы окна. До двух scrape данных мало.",
+      "gridPos": {"x": 6, "y": 3, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+      "targets": [{"refId": "A", "expr": "sum(increase(cushki_requests_total{job=\"cushki-backend\",operation=\"identify\",outcome=\"success\"}[$__range]))", "instant": true, "range": false, "legendFormat": "Фото", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+      "fieldConfig": {"defaults": {"unit": "short", "decimals": 0, "min": 0, "noValue": "Нет данных", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет данных", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value", "justifyMode": "center", "orientation": "auto"}
+    },
+    {
+      "id": 4, "type": "stat", "title": "Решения сохранены · ≈ за период",
+      "description": "Успешные операции save, не клики. Долговременная запись должна быть подтверждена backend. Это оценка прироста Prometheus, не аудит общего числа записей БД.",
+      "gridPos": {"x": 12, "y": 3, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+      "targets": [{"refId": "A", "expr": "sum(increase(cushki_requests_total{job=\"cushki-backend\",operation=\"save\",outcome=\"success\"}[$__range]))", "instant": true, "range": false, "legendFormat": "Сохранено", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+      "fieldConfig": {"defaults": {"unit": "short", "decimals": 0, "min": 0, "noValue": "Нет данных", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет данных", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "green"}}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value", "justifyMode": "center", "orientation": "auto"}
+    },
+    {
+      "id": 5, "type": "stat", "title": "Сейчас обрабатываются",
+      "description": "Активные запросы по каналам, не очередь. Очередь сейчас не измеряется. Значение 0 показывается только при реально опубликованном нулевом gauge.",
+      "gridPos": {"x": 18, "y": 3, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+      "targets": [{"refId": "A", "expr": "sum by(channel)(cushki_requests_in_flight{job=\"cushki-backend\"})", "instant": true, "range": false, "legendFormat": "{{channel}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+      "fieldConfig": {"defaults": {"unit": "short", "decimals": 0, "min": 0, "noValue": "Нет данных", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет данных", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "yellow"}}, "overrides": [{"matcher": {"id": "byName", "options": "web"}, "properties": [{"id": "displayName", "value": "Сайт"}]}, {"matcher": {"id": "byName", "options": "telegram"}, "properties": [{"id": "displayName", "value": "Бот"}]}]},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center", "orientation": "auto"}
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "Поток запросов · сайт и бот",
+      "description": "Все завершённые identify и save, включая ошибки. rate за 5 минут; запросов в секунду. При малом числе запросов дробные значения нормальны.",
+      "gridPos": {"x": 0, "y": 7, "w": 8, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+      "targets": [{"refId": "A", "expr": "sum by(channel)(rate(cushki_requests_total{job=\"cushki-backend\"}[5m]))", "instant": false, "range": true, "legendFormat": "{{channel}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+      "fieldConfig": {"defaults": {"unit": "reqps", "min": 0, "decimals": 2, "noValue": "Нет данных", "color": {"mode": "fixed", "fixedColor": "yellow"}, "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 8, "spanNulls": false, "showPoints": "never", "axisLabel": "Запросы / с"}}, "overrides": [{"matcher": {"id": "byName", "options": "web"}, "properties": [{"id": "displayName", "value": "Сайт"}, {"id": "color", "value": {"mode": "fixed", "fixedColor": "yellow"}}]}, {"matcher": {"id": "byName", "options": "telegram"}, "properties": [{"id": "displayName", "value": "Бот"}, {"id": "color", "value": {"mode": "fixed", "fixedColor": "orange"}}, {"id": "custom.lineStyle", "value": {"fill": "dash", "dash": [5, 4]}}]}]},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "none"}}
+    },
+    {
+      "id": 7, "type": "timeseries", "title": "Время ответа на фото · среднее и P95",
+      "description": "Длительность identify в демо-backend, включая ошибочные завершения; не GPU inference. Среднее при >0 запросов за 5 мин; P95 при ≥20 на канал за 5 мин. P95 приблизителен и зависит от границ histogram buckets.",
+      "gridPos": {"x": 8, "y": 7, "w": 10, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "(sum(rate(cushki_request_duration_seconds_sum{job=\"cushki-backend\",channel=\"web\",operation=\"identify\"}[5m])) / sum(rate(cushki_request_duration_seconds_count{job=\"cushki-backend\",channel=\"web\",operation=\"identify\"}[5m]))) and on() (sum(increase(cushki_request_duration_seconds_count{job=\"cushki-backend\",channel=\"web\",operation=\"identify\"}[5m])) > 0)", "instant": false, "range": true, "legendFormat": "Сайт · среднее", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}},
+        {"refId": "B", "expr": "(sum(rate(cushki_request_duration_seconds_sum{job=\"cushki-backend\",channel=\"telegram\",operation=\"identify\"}[5m])) / sum(rate(cushki_request_duration_seconds_count{job=\"cushki-backend\",channel=\"telegram\",operation=\"identify\"}[5m]))) and on() (sum(increase(cushki_request_duration_seconds_count{job=\"cushki-backend\",channel=\"telegram\",operation=\"identify\"}[5m])) > 0)", "instant": false, "range": true, "legendFormat": "Бот · среднее", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}},
+        {"refId": "C", "expr": "histogram_quantile(0.95, sum by(le)(rate(cushki_request_duration_seconds_bucket{job=\"cushki-backend\",channel=\"web\",operation=\"identify\"}[5m]))) and on() (sum(increase(cushki_request_duration_seconds_count{job=\"cushki-backend\",channel=\"web\",operation=\"identify\"}[5m])) >= 20)", "instant": false, "range": true, "legendFormat": "Сайт · P95", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}},
+        {"refId": "D", "expr": "histogram_quantile(0.95, sum by(le)(rate(cushki_request_duration_seconds_bucket{job=\"cushki-backend\",channel=\"telegram\",operation=\"identify\"}[5m]))) and on() (sum(increase(cushki_request_duration_seconds_count{job=\"cushki-backend\",channel=\"telegram\",operation=\"identify\"}[5m])) >= 20)", "instant": false, "range": true, "legendFormat": "Бот · P95", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}
+      ],
+      "fieldConfig": {"defaults": {"unit": "s", "min": 0, "noValue": "Мало данных", "color": {"mode": "fixed", "fixedColor": "yellow"}, "custom": {"drawStyle": "line", "lineWidth": 2, "fillOpacity": 0, "spanNulls": false, "showPoints": "auto"}}, "overrides": [{"matcher": {"id": "byRegexp", "options": "^Бот"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "orange"}}]}, {"matcher": {"id": "byRegexp", "options": "P95$"}, "properties": [{"id": "custom.lineStyle", "value": {"fill": "dash", "dash": [5, 4]}}, {"id": "custom.lineWidth", "value": 1}]}]},
+      "options": {"legend": {"displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "none"}}
+    },
+    {
+      "id": 8, "type": "stat", "title": "Ошибки · ≈ за период",
+      "description": "Ошибочные identify и save по каналам. Ноль достоверен только при опубликованной серии и достаточных scrape. Пропавшую серию или источник не заменяем нулём.",
+      "gridPos": {"x": 18, "y": 7, "w": 6, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+      "targets": [{"refId": "A", "expr": "sum by(channel)(increase(cushki_requests_total{job=\"cushki-backend\",outcome=\"error\"}[$__range]))", "instant": true, "range": false, "legendFormat": "{{channel}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+      "fieldConfig": {"defaults": {"unit": "short", "decimals": 0, "min": 0, "noValue": "Нет данных", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет данных", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных", "color": "gray"}}}], "color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 0.001}]}}, "overrides": [{"matcher": {"id": "byName", "options": "web"}, "properties": [{"id": "displayName", "value": "Сайт"}]}, {"matcher": {"id": "byName", "options": "telegram"}, "properties": [{"id": "displayName", "value": "Бот"}]}]},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "justifyMode": "center", "orientation": "vertical"}
+    },
+    {
+      "id": 9, "type": "bargauge", "title": "Какие решения сохранены · ≈ за период",
+      "description": "Решения пользователей — не accuracy. Только реальные сохранённые события confirm/correct/unknown; повторное исправление — новое событие. Не доли правильных ответов и не число уникальных людей.",
+      "gridPos": {"x": 0, "y": 14, "w": 14, "h": 5},
+      "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "sum(increase(cushki_feedback_total{job=\"cushki-backend\",type=\"confirm\"}[$__range]))", "instant": true, "range": false, "legendFormat": "Подтверждено", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}},
+        {"refId": "B", "expr": "sum(increase(cushki_feedback_total{job=\"cushki-backend\",type=\"correct\"}[$__range]))", "instant": true, "range": false, "legendFormat": "Исправлено", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}},
+        {"refId": "C", "expr": "sum(increase(cushki_feedback_total{job=\"cushki-backend\",type=\"unknown\"}[$__range]))", "instant": true, "range": false, "legendFormat": "Неизвестно", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short", "decimals": 0, "min": 0, "noValue": "Нет данных", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет данных", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "blue"}}, "overrides": []},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "orientation": "horizontal", "displayMode": "basic", "showUnfilled": false, "minVizHeight": 16, "minVizWidth": 0}
+    },
+    {
+      "id": 10, "type": "text", "title": "Как читать этот экран",
+      "gridPos": {"x": 14, "y": 14, "w": 10, "h": 5}, "transparent": true,
+      "options": {"mode": "markdown", "content": "**Решения пользователей — не accuracy.** Подтверждение, исправление и «неизвестно» описывают выбор людей, а не независимую проверку модели.\n\nНиже — **ресурсы хоста**, затем отдельно будущие **GPU**, **validation** и **обучение**. Раскройте нужный раздел. Демо не является моделью."}
+    },
+    {
+      "id": 20, "type": "row", "title": "Ресурсы хоста · CPU, память и диск", "collapsed": true,
+      "gridPos": {"x": 0, "y": 19, "w": 24, "h": 1},
+      "panels": [
+        {
+          "id": 21, "type": "text", "title": "Реальный хост, не лимиты контейнера", "transparent": true,
+          "gridPos": {"x": 0, "y": 20, "w": 24, "h": 2},
+          "options": {"mode": "markdown", "content": "node_exporter измеряет хост. Фильтр «Хост» действует только здесь; `node` — настоящая scrape-label, не external_labels Prometheus. Диск — свободное место на `/`, без tmpfs. Нет метрики — нет данных."}
+        },
+        {
+          "id": 22, "type": "timeseries", "title": "CPU · занято",
+          "description": "Средняя загрузка всех логических CPU хоста за 5 минут; 100 × (1 − idle).",
+          "gridPos": {"x": 0, "y": 22, "w": 8, "h": 7},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "100 * (1 - avg by(node)(rate(node_cpu_seconds_total{job=\"cushki-node\",node=~\"${node:regex}\",mode=\"idle\"}[5m])))", "instant": false, "range": true, "legendFormat": "{{node}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100, "noValue": "Нет данных", "color": {"mode": "fixed", "fixedColor": "yellow"}, "custom": {"lineWidth": 2, "fillOpacity": 8, "spanNulls": false, "showPoints": "never"}}, "overrides": []},
+          "options": {"legend": {"displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi"}}
+        },
+        {
+          "id": 23, "type": "timeseries", "title": "RAM · занято",
+          "description": "100 × (1 − MemAvailable / MemTotal). Кэш, который ядро может освободить, не считается занятой памятью.",
+          "gridPos": {"x": 8, "y": 22, "w": 8, "h": 7},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "100 * (1 - node_memory_MemAvailable_bytes{job=\"cushki-node\",node=~\"${node:regex}\"} / node_memory_MemTotal_bytes{job=\"cushki-node\",node=~\"${node:regex}\"})", "instant": false, "range": true, "legendFormat": "{{node}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100, "noValue": "Нет данных", "color": {"mode": "fixed", "fixedColor": "yellow"}, "custom": {"lineWidth": 2, "fillOpacity": 8, "spanNulls": false, "showPoints": "never"}}, "overrides": []},
+          "options": {"legend": {"displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi"}}
+        },
+        {
+          "id": 24, "type": "stat", "title": "Диск / · свободно",
+          "description": "Доступные непривилегированному процессу байты на корневой файловой системе хоста, не контейнерный overlay.",
+          "gridPos": {"x": 16, "y": 22, "w": 8, "h": 7},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "node_filesystem_avail_bytes{job=\"cushki-node\",node=~\"${node:regex}\",mountpoint=\"/\",fstype!~\"tmpfs|devtmpfs|overlay|squashfs\"}", "instant": true, "range": false, "legendFormat": "{{node}} · {{device}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "bytes", "min": 0, "noValue": "Нет данных", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет данных", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "orientation": "auto"}
+        }
+      ]
+    },
+    {
+      "id": 30, "type": "row", "title": "GPU · подключение и ресурсы", "collapsed": true,
+      "gridPos": {"x": 0, "y": 20, "w": 24, "h": 1},
+      "panels": [
+        {
+          "id": 31, "type": "text", "title": "GPU ещё не подключён?", "transparent": true,
+          "gridPos": {"x": 0, "y": 21, "w": 24, "h": 3},
+          "options": {"mode": "markdown", "content": "Если ниже **нет данных**, GPU ещё не подключён либо телеметрия перестала поступать. Это не нулевая загрузка. Будущий источник — DCGM через remote_write (`job=gpu-dcgm`, `node=gpu-1`). «Возраст данных» — время с последней доступной пробы, не heartbeat процесса обучения. После устаревания серии Prometheus карточка тоже станет пустой."}
+        },
+        {
+          "id": 32, "type": "stat", "title": "Возраст данных GPU",
+          "description": "time() − максимальный timestamp GPU_UTIL. Секунды; пороги 30/120 с — ориентиры свежести, не SLA. При нескольких GPU отражает самую свежую пробу; отсутствие одной карты требует проверки exporter.",
+          "gridPos": {"x": 0, "y": 24, "w": 4, "h": 5},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "time() - max(timestamp(DCGM_FI_DEV_GPU_UTIL{job=\"gpu-dcgm\",node=\"gpu-1\"}))", "instant": true, "range": false, "legendFormat": "Свежесть", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "s", "min": 0, "noValue": "Нет данных GPU", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет данных GPU", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных GPU", "color": "gray"}}}], "color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 30}, {"color": "red", "value": 120}]}}, "overrides": []},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value", "orientation": "auto"}
+        },
+        {
+          "id": 33, "type": "stat", "title": "GPU · загрузка",
+          "gridPos": {"x": 4, "y": 24, "w": 4, "h": 5},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "DCGM_FI_DEV_GPU_UTIL{job=\"gpu-dcgm\",node=\"gpu-1\"}", "instant": true, "range": false, "legendFormat": "GPU {{gpu}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100, "noValue": "Нет данных GPU", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет данных GPU", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных GPU", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "yellow"}}, "overrides": []},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "orientation": "auto"}
+        },
+        {
+          "id": 34, "type": "stat", "title": "VRAM · занято / свободно",
+          "description": "DCGM FB_USED и FB_FREE публикуются в MiB; умножаем на 1024² для стандартной единицы bytes. Два значения на GPU, не процент и не среднее по картам.",
+          "gridPos": {"x": 8, "y": 24, "w": 8, "h": 5},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [
+            {"refId": "A", "expr": "DCGM_FI_DEV_FB_USED{job=\"gpu-dcgm\",node=\"gpu-1\"} * 1024 * 1024", "instant": true, "range": false, "legendFormat": "GPU {{gpu}} · занято", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}},
+            {"refId": "B", "expr": "DCGM_FI_DEV_FB_FREE{job=\"gpu-dcgm\",node=\"gpu-1\"} * 1024 * 1024", "instant": true, "range": false, "legendFormat": "GPU {{gpu}} · свободно", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}
+          ],
+          "fieldConfig": {"defaults": {"unit": "bytes", "min": 0, "noValue": "Нет данных GPU", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет данных GPU", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных GPU", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "yellow"}}, "overrides": [{"matcher": {"id": "byRegexp", "options": "свободно$"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "text"}}]}]},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "orientation": "auto"}
+        },
+        {
+          "id": 35, "type": "stat", "title": "GPU · температура",
+          "gridPos": {"x": 16, "y": 24, "w": 4, "h": 5},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "DCGM_FI_DEV_GPU_TEMP{job=\"gpu-dcgm\",node=\"gpu-1\"}", "instant": true, "range": false, "legendFormat": "GPU {{gpu}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "celsius", "noValue": "Нет данных GPU", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет данных GPU", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных GPU", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "yellow"}}, "overrides": []},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "orientation": "auto"}
+        },
+        {
+          "id": 36, "type": "stat", "title": "GPU · мощность",
+          "gridPos": {"x": 20, "y": 24, "w": 4, "h": 5},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "DCGM_FI_DEV_POWER_USAGE{job=\"gpu-dcgm\",node=\"gpu-1\"}", "instant": true, "range": false, "legendFormat": "GPU {{gpu}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "watt", "min": 0, "noValue": "Нет данных GPU", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет данных GPU", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет данных GPU", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "yellow"}}, "overrides": []},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "orientation": "auto"}
+        }
+      ]
+    },
+    {
+      "id": 40, "type": "row", "title": "Качество · только опубликованная validation", "collapsed": true,
+      "gridPos": {"x": 0, "y": 21, "w": 24, "h": 1},
+      "panels": [
+        {
+          "id": 41, "type": "text", "title": "Независимая проверка, не пользовательские клики", "transparent": true,
+          "gridPos": {"x": 0, "y": 22, "w": 24, "h": 3},
+          "options": {"mode": "markdown", "content": "**Оценка пока не опубликована. Демо не является моделью.** Эти карточки оживут только после публикации реального evaluator. Macro Top-1/Top-3 — по фиксированной размеченной validation; рядом нужны размер выборки, число особей и дата оценки. Каждое значение подписано model · run · split. Не усредняем разные запуски и не выдаём validation за независимый test."}
+        },
+        {
+          "id": 42, "type": "stat", "title": "Macro Top-1 · validation",
+          "description": "Доля от 0 до 1; среднее качества по особям, не доля подтверждений пользователей. Только опубликованные реальные результаты evaluator.",
+          "gridPos": {"x": 0, "y": 25, "w": 6, "h": 5},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "cushki_validation_macro_top1_ratio", "instant": true, "range": false, "legendFormat": "{{model}} · {{run}} · {{split}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "percentunit", "min": 0, "max": 1, "decimals": 1, "noValue": "Не опубликовано", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Не опубликовано", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Не опубликовано", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "blue"}}, "overrides": []},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "orientation": "auto"}
+        },
+        {
+          "id": 43, "type": "stat", "title": "Macro Top-3 · validation",
+          "gridPos": {"x": 6, "y": 25, "w": 6, "h": 5},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "cushki_validation_macro_top3_ratio", "instant": true, "range": false, "legendFormat": "{{model}} · {{run}} · {{split}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "percentunit", "min": 0, "max": 1, "decimals": 1, "noValue": "Не опубликовано", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Не опубликовано", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Не опубликовано", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "blue"}}, "overrides": []},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "orientation": "auto"}
+        },
+        {
+          "id": 44, "type": "stat", "title": "Фото в validation",
+          "gridPos": {"x": 12, "y": 25, "w": 6, "h": 5},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "cushki_validation_examples", "instant": true, "range": false, "legendFormat": "{{model}} · {{run}} · {{split}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "short", "decimals": 0, "min": 0, "noValue": "Не опубликовано", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Не опубликовано", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Не опубликовано", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "orientation": "auto"}
+        },
+        {
+          "id": 45, "type": "stat", "title": "Особей в validation",
+          "gridPos": {"x": 18, "y": 25, "w": 6, "h": 5},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "cushki_validation_identities", "instant": true, "range": false, "legendFormat": "{{model}} · {{run}} · {{split}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "short", "decimals": 0, "min": 0, "noValue": "Не опубликовано", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Не опубликовано", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Не опубликовано", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "orientation": "auto"}
+        },
+        {
+          "id": 46, "type": "stat", "title": "Когда выполнена оценка",
+          "description": "Время evaluator, а не последнего scrape. Метрика публикуется в Unix seconds, для Grafana dateTimeAsIso преобразована в миллисекунды.",
+          "gridPos": {"x": 0, "y": 30, "w": 24, "h": 4},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "cushki_validation_timestamp_seconds * 1000", "instant": true, "range": false, "legendFormat": "{{model}} · {{run}} · {{split}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "dateTimeAsIso", "noValue": "Не опубликовано", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Не опубликовано", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Не опубликовано", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "value_and_name", "orientation": "auto"}
+        }
+      ]
+    },
+    {
+      "id": 50, "type": "row", "title": "Обучение · отдельно от validation и runtime", "collapsed": true,
+      "gridPos": {"x": 0, "y": 22, "w": 24, "h": 1},
+      "panels": [
+        {
+          "id": 51, "type": "text", "title": "Train loss — не точность", "transparent": true,
+          "gridPos": {"x": 0, "y": 23, "w": 24, "h": 2},
+          "options": {"mode": "markdown", "content": "В демо обучение не запущено. Будущий график показывает только фактический `cushki_train_loss` по времени поступления в Prometheus. Меньший loss сам по себе не доказывает качество на validation. Шаг/эпоха не добавляются как бесконечно растущие labels."}
+        },
+        {
+          "id": 52, "type": "timeseries", "title": "Train loss · опубликованные значения",
+          "gridPos": {"x": 0, "y": 25, "w": 24, "h": 7},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "cushki_train_loss", "instant": false, "range": true, "legendFormat": "{{model}} · {{run}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"unit": "short", "noValue": "Обучение не подключено", "color": {"mode": "fixed", "fixedColor": "blue"}, "custom": {"lineWidth": 2, "fillOpacity": 0, "spanNulls": false, "showPoints": "auto"}}, "overrides": []},
+          "options": {"legend": {"displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi"}}
+        }
+      ]
+    },
+    {
+      "id": 60, "type": "row", "title": "Контекст · режим и ревизия backend", "collapsed": true,
+      "gridPos": {"x": 0, "y": 23, "w": 24, "h": 1},
+      "panels": [
+        {
+          "id": 61, "type": "stat", "title": "Опубликованный режим backend",
+          "description": "Значение info = 1 обозначает наличие метаданных, не работоспособность. Режим и revision приходят из реальной метрики backend; статус доступности находится наверху.",
+          "gridPos": {"x": 0, "y": 24, "w": 24, "h": 4},
+          "datasource": {"type": "prometheus", "uid": "cushki-prometheus"},
+          "targets": [{"refId": "A", "expr": "cushki_backend_info{job=\"cushki-backend\"}", "instant": true, "range": false, "legendFormat": "Режим: {{mode}} · ревизия: {{revision}}", "datasource": {"type": "prometheus", "uid": "cushki-prometheus"}}],
+          "fieldConfig": {"defaults": {"noValue": "Нет метаданных backend", "mappings": [{"type": "special", "options": {"match": "null", "result": {"text": "Нет метаданных backend", "color": "gray"}}}, {"type": "special", "options": {"match": "nan", "result": {"text": "Нет метаданных backend", "color": "gray"}}}], "color": {"mode": "fixed", "fixedColor": "text"}}, "overrides": []},
+          "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "colorMode": "value", "graphMode": "none", "textMode": "name", "orientation": "auto"}
+        }
+      ]
+    }
+  ]
+}
