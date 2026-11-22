@@ -1,0 +1,32 @@
+[Unit]
+Description=CUshki Telegram bot (single long-polling instance)
+After=network-online.target cushki-backend.service
+Wants=network-online.target
+ConditionPathExists=/opt/cushki/current/bot/.release.env
+
+[Service]
+Type=simple
+User=cushki
+Group=cushki
+WorkingDirectory=/opt/cushki/current/bot
+EnvironmentFile=/etc/cushki/bot.env
+EnvironmentFile=/opt/cushki/current/bot/.release.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m bot
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=35
+KillMode=control-group
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectProc=invisible
+ReadWritePaths=/var/lib/cushki/bot
+MemoryMax=384M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

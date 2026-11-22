@@ -1,0 +1,31 @@
+[Unit]
+Description=CUshki shared backend (demo, not ML)
+After=network.target
+ConditionPathExists=/opt/cushki/current/backend/.release.env
+
+[Service]
+Type=simple
+User=cushki
+Group=cushki
+WorkingDirectory=/opt/cushki/current/backend
+EnvironmentFile=/etc/cushki/backend.env
+EnvironmentFile=/opt/cushki/current/backend/.release.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m backend
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+KillMode=control-group
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectProc=invisible
+ReadWritePaths=/var/lib/cushki/backend
+MemoryMax=640M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

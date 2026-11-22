@@ -1,0 +1,51 @@
+name: Monitoring CI
+
+on:
+  push:
+    paths: ["monitoring/**", ".github/workflows/monitoring.yml"]
+  pull_request:
+    paths: ["monitoring/**", ".github/workflows/monitoring.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitoring-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  monitoring:
+    if: ${{ vars.ENABLE_HOSTED_CI == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Configuration and dashboard contracts
+        run: python3 -m unittest discover -s monitoring/tests -v
+      - name: Compose schema and interpolation (no real credentials)
+        env:
+          GRAFANA_ADMIN_USER: ci-only
+          GRAFANA_ADMIN_PASSWORD: ci-not-a-deployed-credential
+        run: docker compose -f monitoring/compose.yaml config --quiet
+      - name: Prometheus parser (local and future GPU config)
+        shell: bash
+        run: |
+          set -euo pipefail
+          token_dir="$(mktemp -d)"
+          trap 'rm -rf "$token_dir"' EXIT
+          chmod 755 "$token_dir"
+          printf 'ci-not-a-deployed-credential\n' > "$token_dir/backend-metrics.token"
+          printf 'ci-not-a-deployed-credential\n' > "$token_dir/remote_write_password"
+          chmod 644 "$token_dir/"*
+          for config in prometheus/prometheus.yml remote-gpu/prometheus.yml; do
+            docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges:true \
+              --mount "type=bind,src=$PWD/monitoring/$config,dst=/etc/prometheus/prometheus.yml,readonly" \
+              --mount "type=bind,src=$token_dir,dst=/etc/cushki,readonly" \
+              --mount "type=bind,src=$token_dir,dst=/etc/cushki-gpu,readonly" \
+              --entrypoint /bin/promtool prom/prometheus:v3.16.0 \
+              check config /etc/prometheus/prometheus.yml
+          done

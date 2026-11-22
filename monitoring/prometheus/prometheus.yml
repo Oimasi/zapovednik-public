@@ -1,0 +1,28 @@
+{
+  "global": {"scrape_interval": "15s", "scrape_timeout": "5s", "evaluation_interval": "15s"},
+  "scrape_configs": [
+    {
+      "job_name": "cushki-backend",
+      "metrics_path": "/metrics",
+      "bearer_token_file": "/etc/cushki/backend-metrics.token",
+      "sample_limit": 2000, "label_limit": 12,
+      "label_name_length_limit": 64, "label_value_length_limit": 128,
+      "body_size_limit": "1MB",
+      "static_configs": [{"targets": ["127.0.0.1:18701"], "labels": {"node": "web-1"}}]
+    },
+    {
+      "job_name": "cushki-node",
+      "sample_limit": 2000, "label_limit": 12,
+      "label_name_length_limit": 64, "label_value_length_limit": 128,
+      "body_size_limit": "1MB",
+      "static_configs": [{"targets": ["127.0.0.1:18705"], "labels": {"node": "web-1"}}]
+    },
+    {
+      "job_name": "cushki-prometheus",
+      "sample_limit": 5000, "label_limit": 12,
+      "label_name_length_limit": 64, "label_value_length_limit": 128,
+      "body_size_limit": "2MB",
+      "static_configs": [{"targets": ["127.0.0.1:18704"], "labels": {"node": "web-1"}}]
+    }
+  ]
+}
