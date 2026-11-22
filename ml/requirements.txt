@@ -1,0 +1,15 @@
+# torch/torchvision: ставить под свою CUDA, см. https://pytorch.org/get-started/locally/
+torch>=2.3
+torchvision>=0.18
+timm>=1.0.20
+transformers>=4.56
+huggingface_hub
+ultralytics>=8.3
+lightglue @ git+https://github.com/cvg/LightGlue.git
+opencv-python-headless
+pillow
+numpy
+pandas>=2.2
+scikit-learn
+tqdm
+streamlit>=1.37

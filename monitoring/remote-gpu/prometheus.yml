@@ -1,0 +1,35 @@
+{
+  "global": {
+    "scrape_interval": "15s", "scrape_timeout": "5s",
+    "external_labels": {"node": "gpu-1"}
+  },
+  "scrape_configs": [
+    {
+      "job_name": "cushki-gpu-host", "sample_limit": 2000, "label_limit": 12,
+      "label_name_length_limit": 64, "label_value_length_limit": 128, "body_size_limit": "1MB",
+      "static_configs": [{"targets": ["127.0.0.1:18705"]}]
+    },
+    {
+      "job_name": "gpu-dcgm", "sample_limit": 2000, "label_limit": 16,
+      "label_name_length_limit": 64, "label_value_length_limit": 128, "body_size_limit": "1MB",
+      "static_configs": [{"targets": ["127.0.0.1:19400"]}]
+    },
+    {
+      "job_name": "cushki-gpu-backend", "sample_limit": 2000, "label_limit": 12,
+      "label_name_length_limit": 64, "label_value_length_limit": 128, "body_size_limit": "1MB",
+      "bearer_token_file": "/etc/cushki-gpu/backend-metrics.token",
+      "static_configs": [{"targets": ["127.0.0.1:18701"]}]
+    }
+  ],
+  "remote_write": [{
+    "url": "https://cushki.example/monitoring/api/v1/write",
+    "protobuf_message": "prometheus.WriteRequest",
+    "basic_auth": {"username": "gpu", "password_file": "/etc/cushki-gpu/remote_write_password"},
+    "remote_timeout": "15s",
+    "queue_config": {"capacity": 2000, "min_shards": 1, "max_shards": 1, "max_samples_per_send": 500, "batch_send_deadline": "5s", "retry_on_http_429": true, "sample_age_limit": "5m"},
+    "write_relabel_configs": [
+      {"source_labels": ["__name__"], "regex": "up|node_cpu_seconds_total|node_memory_(MemTotal|MemAvailable)_bytes|node_load(1|5|15)|DCGM_FI_DEV_(GPU_UTIL|FB_USED|FB_FREE|GPU_TEMP|POWER_USAGE)|cushki_(requests_total|request_duration_seconds_(bucket|sum|count)|requests_in_flight|feedback_total|backend_info|validation_(macro_top[13]_ratio|examples|identities|timestamp_seconds)|train_loss)", "action": "keep"},
+      {"regex": "__name__|node|job|cpu|mode|gpu|channel|operation|outcome|type|le|run|model|split|revision", "action": "labelkeep"}
+    ]
+  }]
+}

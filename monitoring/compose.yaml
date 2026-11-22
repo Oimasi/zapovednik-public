@@ -1,0 +1,127 @@
+{
+  "name": "cushki-monitoring",
+  "services": {
+    "grafana": {
+      "image": "grafana/grafana:13.3.1",
+      "network_mode": "host",
+      "user": "472:0",
+      "restart": "unless-stopped",
+      "cpus": "0.50",
+      "mem_limit": "384m",
+      "memswap_limit": "384m",
+      "pids_limit": 128,
+      "read_only": true,
+      "cap_drop": ["ALL"],
+      "security_opt": ["no-new-privileges:true"],
+      "tmpfs": ["/tmp:size=32m,mode=1777"],
+      "environment": {
+        "GF_SERVER_HTTP_ADDR": "127.0.0.1",
+        "GF_SERVER_HTTP_PORT": "18703",
+        "GF_SERVER_DOMAIN": "cushki.example",
+        "GF_SERVER_ROOT_URL": "https://cushki.example/grafana/",
+        "GF_SERVER_SERVE_FROM_SUB_PATH": "true",
+        "GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH": "/var/lib/grafana/dashboards/cushki-overview.json",
+        "GF_SECURITY_ADMIN_USER": "${GRAFANA_ADMIN_USER:?set GRAFANA_ADMIN_USER in /etc/cushki/monitoring.env}",
+        "GF_SECURITY_ADMIN_PASSWORD": "${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in /etc/cushki/monitoring.env}",
+        "GF_SECURITY_COOKIE_SECURE": "true",
+        "GF_SECURITY_COOKIE_SAMESITE": "lax",
+        "GF_AUTH_ANONYMOUS_ENABLED": "true",
+        "GF_AUTH_ANONYMOUS_ORG_ROLE": "Viewer",
+        "GF_AUTH_ANONYMOUS_ORG_NAME": "Main Org.",
+        "GF_AUTH_PROXY_ENABLED": "false",
+        "GF_AUTH_BASIC_ENABLED": "true",
+        "GF_USERS_ALLOW_SIGN_UP": "false",
+        "GF_USERS_ALLOW_ORG_CREATE": "false",
+        "GF_ANALYTICS_REPORTING_ENABLED": "false",
+        "GF_ANALYTICS_CHECK_FOR_UPDATES": "false",
+        "GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES": "false",
+        "GF_PLUGINS_PREINSTALL_DISABLED": "true",
+        "GF_LOG_MODE": "console",
+        "GF_LOG_LEVEL": "warn"
+      },
+      "volumes": [
+        {"type": "bind", "source": "/var/lib/cushki/monitoring/grafana", "target": "/var/lib/grafana", "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./grafana/provisioning", "target": "/etc/grafana/provisioning", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "./grafana/dashboards", "target": "/var/lib/grafana/dashboards", "read_only": true, "bind": {"create_host_path": false}}
+      ],
+      "healthcheck": {
+        "test": ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:18703/grafana/api/health"],
+        "interval": "30s", "timeout": "5s", "retries": 5, "start_period": "60s"
+      },
+      "logging": {"driver": "json-file", "options": {"max-size": "5m", "max-file": "2"}}
+    },
+    "prometheus": {
+      "image": "prom/prometheus:v3.16.0",
+      "network_mode": "host",
+      "user": "65534:65534",
+      "restart": "unless-stopped",
+      "cpus": "0.40",
+      "mem_limit": "256m",
+      "memswap_limit": "256m",
+      "pids_limit": 128,
+      "read_only": true,
+      "cap_drop": ["ALL"],
+      "security_opt": ["no-new-privileges:true"],
+      "tmpfs": ["/tmp:size=16m,mode=1777"],
+      "command": [
+        "--config.file=/etc/prometheus/prometheus.yml",
+        "--web.listen-address=127.0.0.1:18704",
+        "--web.enable-remote-write-receiver",
+        "--web.remote-write-receiver.accepted-protobuf-messages=prometheus.WriteRequest",
+        "--web.max-connections=32",
+        "--storage.tsdb.path=/prometheus",
+        "--storage.tsdb.retention.time=7d",
+        "--storage.tsdb.retention.size=2GB",
+        "--storage.tsdb.wal-compression",
+        "--query.max-concurrency=4",
+        "--query.max-samples=1000000",
+        "--query.timeout=15s",
+        "--log.level=warn"
+      ],
+      "volumes": [
+        {"type": "bind", "source": "./prometheus/prometheus.yml", "target": "/etc/prometheus/prometheus.yml", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "/var/lib/cushki/monitoring/prometheus", "target": "/prometheus", "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "/etc/cushki/backend-metrics.token", "target": "/etc/cushki/backend-metrics.token", "read_only": true, "bind": {"create_host_path": false}}
+      ],
+      "healthcheck": {
+        "test": ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:18704/-/ready"],
+        "interval": "30s", "timeout": "5s", "retries": 5, "start_period": "30s"
+      },
+      "logging": {"driver": "json-file", "options": {"max-size": "5m", "max-file": "2"}}
+    },
+    "node-exporter": {
+      "image": "prom/node-exporter:v1.12.1",
+      "network_mode": "host",
+      "pid": "host",
+      "user": "65534:65534",
+      "restart": "unless-stopped",
+      "cpus": "0.10",
+      "mem_limit": "64m",
+      "memswap_limit": "64m",
+      "pids_limit": 32,
+      "read_only": true,
+      "cap_drop": ["ALL"],
+      "security_opt": ["no-new-privileges:true"],
+      "command": [
+        "--web.listen-address=127.0.0.1:18705",
+        "--web.max-requests=4",
+        "--path.procfs=/host/proc",
+        "--path.sysfs=/host/sys",
+        "--path.rootfs=/host/root",
+        "--collector.disable-defaults",
+        "--collector.cpu",
+        "--collector.meminfo",
+        "--collector.loadavg",
+        "--collector.filesystem",
+        "--collector.filesystem.mount-points-include=^/$$",
+        "--log.level=warn"
+      ],
+      "volumes": [
+        {"type": "bind", "source": "/proc", "target": "/host/proc", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "/sys", "target": "/host/sys", "read_only": true, "bind": {"create_host_path": false}},
+        {"type": "bind", "source": "/", "target": "/host/root", "read_only": true, "bind": {"create_host_path": false, "propagation": "rslave"}}
+      ],
+      "logging": {"driver": "json-file", "options": {"max-size": "5m", "max-file": "2"}}
+    }
+  }
+}
