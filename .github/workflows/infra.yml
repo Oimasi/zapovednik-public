@@ -1,0 +1,29 @@
+name: ops
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, catalog-training, horse-notes, registration]
+  pull_request:
+    branches: [main, catalog-training, horse-notes, registration]
+permissions:
+  contents: read
+jobs:
+  infra:
+    if: ${{ vars.ENABLE_HOSTED_CI == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s infra/tests -v
+      - run: python -m py_compile infra/deploy.py
+      - name: Проверить синтаксис systemd unit templates
+        run: |
+          # У CI нет серверных каталогов/env; verify отфильтровывает только синтаксис.
+          mkdir -p /tmp/cushki-units
+          cp infra/systemd/* /tmp/cushki-units/
+          sed -i '/^ReadWritePaths=/d; /^WorkingDirectory=/d; /^EnvironmentFile=/d; /^ConditionPathExists=/d' /tmp/cushki-units/*
+          sed -i 's@^ExecStart=.*@ExecStart=/usr/bin/true@' /tmp/cushki-units/*.service
+          systemd-analyze verify /tmp/cushki-units/*

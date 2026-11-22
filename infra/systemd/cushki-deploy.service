@@ -1,0 +1,18 @@
+[Unit]
+Description=CUshki: fair branch scan (trusted root infrastructure)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/cushki
+EnvironmentFile=/etc/cushki/deploy.env
+ExecStart=/usr/bin/python3 /opt/cushki/infra/deploy.py scan
+TimeoutStartSec=240
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/cushki/repo.git /opt/cushki/work /opt/cushki/releases /var/lib/cushki/deploy /var/log/cushki
