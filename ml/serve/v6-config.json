@@ -1,0 +1,21 @@
+{
+  "model_version": "dinov2L-ens3-raw+masked-logreg-train+val-20261122T1300Z",
+  "backbone": "dinov2",
+  "ckpt": "rel-s2/model/dinov2_ft.pt",
+  "members": [
+    {"ckpt": "rel-s2/model/dinov2_ft.pt"},
+    {"ckpt": "rel-s3/model/dinov2_ft.pt"},
+    {"ckpt": "rel-s5/model/dinov2_ft.pt"}
+  ],
+  "variants": ["dinov2_raw", "dinov2_masked"],
+  "C": 1.0,
+  "new_threshold": 0.3,
+  "new_cos_threshold": null,
+  "side_threshold": 0.0400216705186298,
+  "side_positive": "A",
+  "side_map": {"A": "left", "B": "right", "unknown": "unknown"},
+  "fit_splits": ["train", "val"],
+  "n_fit": 1116,
+  "fb_beta": 12.0,
+  "fb_s0": 0.5
+}

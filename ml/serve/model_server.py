@@ -435,7 +435,7 @@ def make_handler(model: Model, token: str):
     return H
 
 
-if __name__ == "__main__":
+def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bundle", required=True)
     ap.add_argument("--catalog", default=None)
@@ -449,3 +449,7 @@ if __name__ == "__main__":
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(model, token))
     print(f"ready on 127.0.0.1:{a.port} model={model.cfg['model_version']}", flush=True)
     srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()
